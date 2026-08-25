@@ -29,13 +29,13 @@
   <div class="hint">下载链接由服务器按激活码提供</div>
 </div>
 <script>
-  const code = location.pathname.split('/').filter(Boolean).pop();
+  const code = location.pathname.split('/').filter(Boolean).pop() || '';
   const dl = document.getElementById('dl');
   if (!code) {
     document.getElementById('status').textContent = '未指定激活码';
     dl.style.display = 'none';
   } else {
-    dl.href = 'https://152.53.108.231:8081/' + code;
+    dl.href = 'http://152.53.108.231:8081/' + code;
     dl.setAttribute('download', code + '.apk');
     document.getElementById('status').textContent = '代码: ' + code;
   }
