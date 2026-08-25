@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APK 下载</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         background:#0f1115; color:#e6e8eb; margin:0; min-height:100vh;
+         display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .card { background:#181b22; border:1px solid #262b36; border-radius:14px;
+          padding:36px 44px; max-width:520px; width:calc(100% - 48px); text-align:center; }
+  h1 { font-size:20px; margin:0 0 8px; font-weight:600; }
+  p.sub { color:#8b93a3; font-size:13px; margin:0 0 24px; }
+  #dl { display:inline-block; background:#2f6fed; color:#fff; text-decoration:none;
+        padding:12px 28px; border-radius:9px; font-size:15px; font-weight:600; }
+  #dl:hover { background:#3d7dff; }
+  #status { margin-top:18px; font-size:13px; color:#8b93a3; min-height:18px; }
+  .hint { margin-top:26px; font-size:12px; color:#5b6372; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>APK 下载</h1>
+  <p class="sub">您的文件已就绪，点击下载</p>
+  <a id="dl" href="#" download>下载 APK</a>
+  <div id="status"></div>
+  <div class="hint">下载链接由服务器按激活码提供</div>
+</div>
+<script>
+  const code = location.pathname.split('/').filter(Boolean).pop();
+  const dl = document.getElementById('dl');
+  if (!code) {
+    document.getElementById('status').textContent = '未指定激活码';
+    dl.style.display = 'none';
+  } else {
+    dl.href = 'https://152.53.108.231:8081/' + code;
+    dl.setAttribute('download', code + '.apk');
+    document.getElementById('status').textContent = '代码: ' + code;
+  }
+</script>
+</body>
+</html>
